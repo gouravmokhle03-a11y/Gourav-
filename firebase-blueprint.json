@@ -1,0 +1,263 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Authenticated educator workspace metadata and active role.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID."
+        },
+        "activeRole": {
+          "type": "string",
+          "enum": ["TEACHER", "PRINCIPAL"],
+          "description": "Currently selected role in the prototype."
+        },
+        "seeded": {
+          "type": "boolean",
+          "description": "Whether initial fictional sample data has been seeded."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["userId", "activeRole", "seeded", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Fictional student profile with guardian contact details.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Student full name in Hindi."
+        },
+        "className": {
+          "type": "string",
+          "enum": ["9", "10", "11", "12"],
+          "description": "Class number."
+        },
+        "section": {
+          "type": "string",
+          "description": "Section A or B for classes 9 and 10, empty for classes 11 and 12."
+        },
+        "gender": {
+          "type": "string",
+          "description": "Optional student gender label."
+        },
+        "guardianName": {
+          "type": "string",
+          "description": "Guardian full name in Hindi."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Fictional guardian phone number."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["userId", "name", "className", "section", "guardianName", "phoneNumber", "createdAt", "updatedAt"]
+    },
+    "CallQueueItem": {
+      "title": "CallQueueItem",
+      "description": "Daily absent-call queue entry added via the CALL button.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Date key in YYYY-MM-DD format."
+        },
+        "studentId": {
+          "type": "string",
+          "description": "Referenced student document ID."
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Student name."
+        },
+        "className": {
+          "type": "string",
+          "enum": ["9", "10", "11", "12"],
+          "description": "Class number."
+        },
+        "section": {
+          "type": "string",
+          "description": "Section A, B, or empty."
+        },
+        "guardianName": {
+          "type": "string",
+          "description": "Guardian name."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Fictional phone number."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["QUEUED", "COMPLETED", "UNANSWERED"],
+          "description": "Simulated call status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["userId", "dateKey", "studentId", "studentName", "className", "section", "guardianName", "phoneNumber", "status", "createdAt", "updatedAt"]
+    },
+    "DailyReportEntry": {
+      "title": "DailyReportEntry",
+      "description": "Dated daily report record with call outcome, absence reason, consent, and AI summary.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Report date key in YYYY-MM-DD format."
+        },
+        "studentId": {
+          "type": "string",
+          "description": "Referenced student document ID."
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Student name."
+        },
+        "className": {
+          "type": "string",
+          "enum": ["9", "10", "11", "12"],
+          "description": "Class number."
+        },
+        "section": {
+          "type": "string",
+          "description": "Section A, B, or empty."
+        },
+        "guardianName": {
+          "type": "string",
+          "description": "Guardian name."
+        },
+        "callStatus": {
+          "type": "string",
+          "enum": ["COMPLETED", "UNANSWERED"],
+          "description": "Final call status."
+        },
+        "absenceReason": {
+          "type": "string",
+          "description": "Guardian's reported reason for absence in Hindi."
+        },
+        "aiSummary": {
+          "type": "string",
+          "description": "Short AI-generated conversation summary in Hindi."
+        },
+        "recordingConsent": {
+          "type": "string",
+          "enum": ["GRANTED", "DENIED", "NOT_ASKED"],
+          "description": "Recording consent status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["userId", "dateKey", "studentId", "studentName", "className", "section", "guardianName", "callStatus", "absenceReason", "aiSummary", "recordingConsent", "createdAt", "updatedAt"]
+    },
+    "CallScheduleSettings": {
+      "title": "CallScheduleSettings",
+      "description": "Global daily calling schedule configured by the Principal.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "scheduleEnabled": {
+          "type": "boolean",
+          "description": "Whether the global daily schedule is active."
+        },
+        "scheduleHour": {
+          "type": "integer",
+          "description": "Scheduled hour (0-23)."
+        },
+        "scheduleMinute": {
+          "type": "integer",
+          "description": "Scheduled minute (0-59)."
+        },
+        "scheduleDays": {
+          "type": "string",
+          "description": "Scheduled school days label in Hindi."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["userId", "scheduleEnabled", "scheduleHour", "scheduleMinute", "scheduleDays", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Authenticated user's workspace settings and role state."
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student roster scoped to the authenticated educator."
+    },
+    "/users/{userId}/callQueue/{queueId}": {
+      "schema": { "$ref": "#/entities/CallQueueItem" },
+      "description": "Daily absent-call queue scoped to the authenticated educator."
+    },
+    "/users/{userId}/dailyReports/{reportId}": {
+      "schema": { "$ref": "#/entities/DailyReportEntry" },
+      "description": "Dated daily call reports scoped to the authenticated educator."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/CallScheduleSettings" },
+      "description": "Global daily calling schedule settings."
+    }
+  }
+}

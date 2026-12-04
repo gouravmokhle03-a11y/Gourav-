@@ -1,0 +1,100 @@
+<resources>
+    <string name="app_name">School Call AI</string>
+    <string name="app_subtitle_hindi">विद्यालय उपस्थिति एवं अभिभावक संवाद</string>
+    <string name="btn_call">CALL</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_welcome_title">School Call AI में आपका स्वागत है</string>
+    <string name="auth_welcome_subtitle">शिक्षक और प्रधानाचार्य के लिए सुरक्षित, त्वरित उपस्थिति कॉल और दैनिक एआई रिपोर्ट प्रणाली।</string>
+    <string name="auth_privacy_note">छात्र डेटा पूर्णतः निजी एवं सुरक्षित है — केवल प्रमाणित विद्यालय खाते से ही उपलब्ध।</string>
+    <string name="auth_google_signin_btn">Google से साइन इन करें</string>
+    <string name="auth_prototype_note">प्रोटोटाइप मोड: काल्पनिक छात्र डेटा, कोई वास्तविक कॉल या ऑडियो रिकॉर्डिंग नहीं।</string>
+    <string name="auth_sign_out">साइन आउट</string>
+
+    <!-- Roles -->
+    <string name="role_teacher">शिक्षक</string>
+    <string name="role_principal">प्रधानाचार्य</string>
+    <string name="role_switch_label">भूमिका बदलें</string>
+    <string name="role_teacher_desc">सभी कक्षाओं की सूची, छात्र प्रबंधन व दैनिक कॉल चयन</string>
+    <string name="role_principal_desc">डैशबोर्ड, दैनिक रिपोर्ट, कॉल कतार व समय-सारणी</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_classes">कक्षाएं</string>
+    <string name="nav_queue">कॉल कतार</string>
+    <string name="nav_dashboard">डैशबोर्ड</string>
+    <string name="nav_reports">दैनिक रिपोर्ट</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Class & Student Management -->
+    <string name="search_student_hint">छात्र का नाम खोजें…</string>
+    <string name="clear_search_cd">खोज साफ़ करें</string>
+    <string name="add_student_btn">छात्र जोड़ें</string>
+    <string name="edit_student_title">छात्र विवरण संपादित करें</string>
+    <string name="add_student_title">नया छात्र जोड़ें</string>
+    <string name="label_student_name">छात्र का नाम *</string>
+    <string name="label_class">कक्षा *</string>
+    <string name="label_section">सेक्शन</string>
+    <string name="label_no_section">कोई सेक्शन नहीं</string>
+    <string name="label_gender_optional">लिंग (वैकल्पिक)</string>
+    <string name="gender_none">नहीं चुनना</string>
+    <string name="gender_boy">छात्र</string>
+    <string name="gender_girl">छात्रा</string>
+    <string name="gender_other">अन्य</string>
+    <string name="label_guardian_name">अभिभावक का नाम *</string>
+    <string name="label_phone_fictional">फ़ोन नंबर (काल्पनिक) *</string>
+    <string name="btn_save">सहेजें</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="btn_edit">संपादित करें</string>
+    <string name="btn_undo">पूर्ववत करें</string>
+    <string name="label_queued">कतार में</string>
+    <string name="label_completed">कॉल पूर्ण</string>
+    <string name="label_unanswered">अनुत्तरित</string>
+    <string name="msg_added_to_queue">%1$s को आज की अनुपस्थित कॉल कतार में जोड़ा गया</string>
+    <string name="msg_removed_from_queue">%1$s को कॉल कतार से हटाया गया</string>
+    <string name="msg_already_in_queue">यह छात्र आज की कॉल कतार में पहले से मौजूद है</string>
+    <string name="empty_class_students">इस कक्षा में कोई छात्र नहीं मिला।</string>
+    <string name="empty_search_students">खोज से मेल खाने वाला कोई छात्र नहीं मिला।</string>
+
+    <!-- Queue & Simulation -->
+    <string name="queue_title">आज की दैनिक कॉल कतार</string>
+    <string name="queue_subtitle">सभी कक्षाओं से चयनित अनुपस्थित छात्र</string>
+    <string name="queue_empty_title">आज की कॉल कतार खाली है</string>
+    <string name="queue_empty_desc">कक्षा सूची में जाकर किसी अनुपस्थित छात्र के सामने CALL दबाएं।</string>
+    <string name="btn_simulate_call">कॉल सिम्युलेट करें</string>
+    <string name="simulate_dialog_title">सिम्युलेटेड अभिभावक कॉल</string>
+    <string name="simulate_prototype_notice">यह एक सिम्युलेशन है — कोई वास्तविक फ़ोन कॉल या ऑडियो रिकॉर्डिंग नहीं की जा रही है।</string>
+    <string name="label_call_outcome">कॉल स्थिति चुनें</string>
+    <string name="label_absence_reason">अनुपस्थिति का कारण (अभिभावक अनुसार)</string>
+    <string name="label_recording_consent">रिकॉर्डिंग सहमति स्थिति (केवल फ़ील्ड)</string>
+    <string name="consent_granted">सहमति प्राप्त</string>
+    <string name="consent_denied">सहमति अस्वीकृत</string>
+    <string name="consent_not_asked">पूछा नहीं गया</string>
+    <string name="btn_complete_with_ai">AI सारांश सहित सहेजें</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">प्रधानाचार्य डैशबोर्ड</string>
+    <string name="kpi_selected">कॉल हेतु चयनित</string>
+    <string name="kpi_completed">कॉल पूर्ण</string>
+    <string name="kpi_unanswered">अनुत्तरित कॉल</string>
+    <string name="kpi_reports">दैनिक रिपोर्ट</string>
+    <string name="dashboard_schedule_card_title">वैश्विक दैनिक कॉल समय-सारणी</string>
+    <string name="schedule_active">सक्रिय</string>
+    <string name="schedule_disabled">निष्क्रिय</string>
+
+    <!-- Daily Reports -->
+    <string name="reports_title">दैनिक कॉल रिपोर्ट</string>
+    <string name="reports_select_date">दिनांक चुनें</string>
+    <string name="reports_empty_date">इस दिनांक के लिए कोई कॉल रिपोर्ट उपलब्ध नहीं है।</string>
+    <string name="label_reason">कारण:</string>
+    <string name="label_ai_summary">AI संवाद सारांश</string>
+    <string name="label_consent">रिकॉर्डिंग सहमति:</string>
+
+    <!-- Settings -->
+    <string name="settings_title">कॉल समय-सारणी सेटिंग्स</string>
+    <string name="settings_global_card_title">दैनिक स्वचालित कॉल समय</string>
+    <string name="settings_global_desc">प्रधानाचार्य यहाँ से पूरे विद्यालय के लिए दैनिक कॉल समय बदल सकते हैं या बंद कर सकते हैं।</string>
+    <string name="settings_enable_toggle">दैनिक कॉल समय-सारणी सक्षम करें</string>
+    <string name="settings_pick_time">समय बदलें</string>
+    <string name="settings_privacy_title">डेटा सुरक्षा एवं गोपनीयता</string>
+    <string name="settings_privacy_desc">सभी छात्र विवरण और दैनिक रिपोर्ट केवल साइन-इन किए गए अधिकृत खाते में सुरक्षित रहते हैं और सार्वजनिक रूप से उपलब्ध नहीं हैं।</string>
+</resources>

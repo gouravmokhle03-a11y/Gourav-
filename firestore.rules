@@ -1,0 +1,194 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidClassName(cls) {
+      return cls is string && cls in ['9', '10', '11', '12'];
+    }
+
+    function isValidSectionForClass(cls, sec) {
+      return sec is string && (
+        ((cls == '9' || cls == '10') && sec in ['A', 'B']) ||
+        ((cls == '11' || cls == '12') && sec == '')
+      );
+    }
+
+    function isValidUserWorkspace(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.activeRole is string && data.activeRole in ['TEACHER', 'PRINCIPAL'] &&
+             data.seeded is bool;
+    }
+
+    function isValidStudent(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+             isValidClassName(data.className) &&
+             isValidSectionForClass(data.className, data.section) &&
+             (!('gender' in data) || data.gender == null || (data.gender is string && data.gender.size() <= 20)) &&
+             data.guardianName is string && data.guardianName.size() >= 1 && data.guardianName.size() <= 80 &&
+             data.phoneNumber is string && data.phoneNumber.size() >= 5 && data.phoneNumber.size() <= 25;
+    }
+
+    function isValidCallQueueItem(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.dateKey is string && data.dateKey.size() == 10 && data.dateKey.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+             data.studentId is string && data.studentId.size() >= 1 && data.studentId.size() <= 128 &&
+             data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 80 &&
+             isValidClassName(data.className) &&
+             isValidSectionForClass(data.className, data.section) &&
+             data.guardianName is string && data.guardianName.size() >= 1 && data.guardianName.size() <= 80 &&
+             data.phoneNumber is string && data.phoneNumber.size() >= 5 && data.phoneNumber.size() <= 25 &&
+             data.status is string && data.status in ['QUEUED', 'COMPLETED', 'UNANSWERED'];
+    }
+
+    function isValidDailyReportEntry(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.dateKey is string && data.dateKey.size() == 10 && data.dateKey.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+             data.studentId is string && data.studentId.size() >= 1 && data.studentId.size() <= 128 &&
+             data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 80 &&
+             isValidClassName(data.className) &&
+             isValidSectionForClass(data.className, data.section) &&
+             data.guardianName is string && data.guardianName.size() >= 1 && data.guardianName.size() <= 80 &&
+             data.callStatus is string && data.callStatus in ['COMPLETED', 'UNANSWERED'] &&
+             data.absenceReason is string && data.absenceReason.size() >= 1 && data.absenceReason.size() <= 300 &&
+             data.aiSummary is string && data.aiSummary.size() >= 1 && data.aiSummary.size() <= 800 &&
+             data.recordingConsent is string && data.recordingConsent in ['GRANTED', 'DENIED', 'NOT_ASKED'];
+    }
+
+    function isValidCallScheduleSettings(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.scheduleEnabled is bool &&
+             data.scheduleHour is int && data.scheduleHour >= 0 && data.scheduleHour <= 23 &&
+             data.scheduleMinute is int && data.scheduleMinute >= 0 && data.scheduleMinute <= 59 &&
+             data.scheduleDays is string && data.scheduleDays.size() >= 1 && data.scheduleDays.size() <= 80;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'activeRole', 'seeded', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'activeRole', 'seeded', 'createdAt', 'updatedAt']) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       isValidUserWorkspace(incoming(), userId);
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserWorkspace(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['activeRole', 'seeded', 'updatedAt']);
+      allow delete: if false;
+
+      match /students/{studentId} {
+        allow get: if isOwner(userId) && isValidId(studentId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(studentId) &&
+                         incoming().keys().hasAll(['userId', 'name', 'className', 'section', 'guardianName', 'phoneNumber', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'name', 'className', 'section', 'gender', 'guardianName', 'phoneNumber', 'createdAt', 'updatedAt']) &&
+                         incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         isValidStudent(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(studentId) &&
+                         isValidStudent(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['name', 'className', 'section', 'gender', 'guardianName', 'phoneNumber', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(studentId);
+      }
+
+      match /callQueue/{queueId} {
+        allow get: if isOwner(userId) && isValidId(queueId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(queueId) &&
+                         incoming().keys().hasAll(['userId', 'dateKey', 'studentId', 'studentName', 'className', 'section', 'guardianName', 'phoneNumber', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'dateKey', 'studentId', 'studentName', 'className', 'section', 'guardianName', 'phoneNumber', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         isValidCallQueueItem(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(queueId) &&
+                         isValidCallQueueItem(incoming(), userId) &&
+                         existing().status == 'QUEUED' &&
+                         incoming().userId == existing().userId &&
+                         incoming().dateKey == existing().dateKey &&
+                         incoming().studentId == existing().studentId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(queueId);
+      }
+
+      match /dailyReports/{reportId} {
+        allow get: if isOwner(userId) && isValidId(reportId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(reportId) &&
+                         incoming().keys().hasAll(['userId', 'dateKey', 'studentId', 'studentName', 'className', 'section', 'guardianName', 'callStatus', 'absenceReason', 'aiSummary', 'recordingConsent', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'dateKey', 'studentId', 'studentName', 'className', 'section', 'guardianName', 'callStatus', 'absenceReason', 'aiSummary', 'recordingConsent', 'createdAt', 'updatedAt']) &&
+                         incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         isValidDailyReportEntry(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(reportId) &&
+                         isValidDailyReportEntry(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().dateKey == existing().dateKey &&
+                         incoming().studentId == existing().studentId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['callStatus', 'absenceReason', 'aiSummary', 'recordingConsent', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(reportId);
+      }
+
+      match /settings/{settingId} {
+        allow get: if isOwner(userId) && isValidId(settingId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(settingId) &&
+                         incoming().keys().hasAll(['userId', 'scheduleEnabled', 'scheduleHour', 'scheduleMinute', 'scheduleDays', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'scheduleEnabled', 'scheduleHour', 'scheduleMinute', 'scheduleDays', 'createdAt', 'updatedAt']) &&
+                         incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         isValidCallScheduleSettings(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(settingId) &&
+                         isValidCallScheduleSettings(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['scheduleEnabled', 'scheduleHour', 'scheduleMinute', 'scheduleDays', 'updatedAt']);
+        allow delete: if false;
+      }
+    }
+  }
+}

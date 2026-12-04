@@ -1,0 +1,6 @@
+{
+  "name": "School Call AI",
+  "description": "Hindi school attendance and parent communication app for Teachers and Principals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
